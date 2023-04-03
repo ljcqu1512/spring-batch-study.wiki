@@ -7,7 +7,7 @@
   &emsp;&emsp;batch_step_execution_context：对应于step的executionContext<br />
 
 # 一：jobInstance表示例图
-  &emsp;&emsp;假定有个job。jobName:"testJob"，执行时传入日期参数2023-04-03,那对应的数据表数据如下：
+  &emsp;&emsp;假定有个job。jobName:"testJob"，执行时传入日期参数2023-04-03，执行状态失败,那对应的数据表数据如下：
 <html>
 <body>
 <!--StartFragment-->
@@ -39,6 +39,47 @@ JOB_EXECUTION_ID | TYPE_CD | KEY_NAME | DATE_VAL | IDENTIFYING
 JOB_EXEC_ID | JOB_INST_ID | START_TIME | END_TIME | STATUS
 -- | -- | -- | -- | --
 1 | 1 | 2023-04-03 21:00 | 2023-04-03 21:30 | FAILED
+
+<!--EndFragment-->
+</body>
+</html>
+
+&emsp;&emsp;对上面testJob在2023-04-04重新执行，此时按照正常的执行调度，2023-04-04会有一次正常执行（入参为2023-04-04）,还会有一次补数据（入参为2023-04-04），此时对应的数据表数据如下：
+<html>
+<body>
+<!--StartFragment-->
+
+JOB_INST_ID | JOB_NAME
+-- | --
+1 | testJob
+2 | testJob
+<!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment-->
+
+JOB_EXECUTION_ID | TYPE_CD | KEY_NAME | DATE_VAL | IDENTIFYING
+-- | -- | -- | -- | --
+1 | DATE | schedule.Date | 2023-04-03 00:00:00 | TRUE
+2 | DATE | schedule.Date | 2023-04-03 00:00:00 | TRUE
+3 | DATE | schedule.Date | 2023-04-04 00:00:00 | TRUE
+
+<!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment-->
+
+JOB_EXEC_ID | JOB_INST_ID | START_TIME | END_TIME | STATUS
+-- | -- | -- | -- | --
+1 | 1 | 2023-04-03 21:00 | 2023-04-03 21:30 | FAILED
+2 | 1 | 2023-04-04 21:00 | 2023-04-04 21:30 | COMPLETED
+3 | 2 | 2023-04-04 21:31 | 2023-04-04 22:29 | COMPLETED
 
 <!--EndFragment-->
 </body>
