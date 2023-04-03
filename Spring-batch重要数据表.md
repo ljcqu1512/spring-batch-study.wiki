@@ -1,0 +1,1 @@
+类似于quartz等框架，Spring-batch也自带数据表；比较重要的表有：batch_job_instance、batch_job_execution、
