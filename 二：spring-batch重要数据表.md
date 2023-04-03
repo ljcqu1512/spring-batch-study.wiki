@@ -84,3 +84,4 @@ JOB_EXEC_ID | JOB_INST_ID | START_TIME | END_TIME | STATUS
 <!--EndFragment-->
 </body>
 </html>
+&emsp;&emsp;不同的jobInstance并不会串行执行，通常取决于调度程序自身，比如上述testjob在2023-04-04两个jobInstance不一定是串行启动，除非任务有锁表操作或者其他锁。但是如果同一个jobInstance在执行中，则不能同时运行。
