@@ -5,3 +5,41 @@
   batch_job_execution_context:对应于job的executionContext；
   batch_step_execution：对应于step的execution；
   batch_step_execution_context：对应于step的executionContext
+
+# 一：jobInstance表示例图
+  假定有个job。jobName:"testJob"，执行时传入日期参数2023-04-03,那对应的数据表数据如下：
+<html>
+<body>
+<!--StartFragment-->
+
+JOB_INST_ID | JOB_NAME
+-- | --
+1 | testJob
+
+<!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment-->
+
+JOB_EXECUTION_ID | TYPE_CD | KEY_NAME | DATE_VAL | IDENTIFYING
+-- | -- | -- | -- | --
+1 | DATE | schedule.Date | 2023-04-03 | TRUE
+
+<!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment-->
+
+JOB_EXEC_ID | JOB_INST_ID | START_TIME | END_TIME | STATUS
+-- | -- | -- | -- | --
+1 | 1 | 2023-04-03 21:00 | 2023-04-03 21:30 | FAILED
+
+<!--EndFragment-->
+</body>
+</html>
