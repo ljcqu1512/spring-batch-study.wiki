@@ -85,3 +85,53 @@ JOB_EXEC_ID | JOB_INST_ID | START_TIME | END_TIME | STATUS
 </body>
 </html>
 &emsp;&emsp;不同的jobInstance并不会串行执行，通常取决于调度程序自身，比如上述testjob在2023-04-04两个jobInstance不一定是串行启动，除非任务有锁表操作或者其他锁。但是如果同一个jobInstance在执行中，则不能同时运行。
+
+# 二：step表示例图
+&emsp;&emsp;假定还是上面那个testJob，包含一个step testStep；
+<html>
+<body>
+<!--StartFragment-->
+
+JOB_INST_ID | JOB_NAME
+-- | --
+1 | testJob
+
+<!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment-->
+
+JOB_INST_ID | TYPE_CD | KEY_NAME | DATE_VAL
+-- | -- | -- | --
+1 | DATE | schedule.Date | 2023-04-03
+
+<!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment-->
+
+JOB_EXEC_ID | JOB_INST_ID | START_TIME | END_TIME | STATUS
+-- | -- | -- | -- | --
+1 | 1 | 2023-04-03 21:00 | 2023-04-03 21:30 | FAILED
+
+<!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment-->
+
+STEP_EXEC_ID | JOB_EXEC_ID | STEP_NAME | START_TIME | END_TIME | STATUS
+-- | -- | -- | -- | -- | --
+1 | 1 | testStep| 2023-04-03 21:00 | 2023-04-03 21:30 | FAILED
+
+<!--EndFragment-->
+</body>
+</html>
