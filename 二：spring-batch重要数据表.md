@@ -6,7 +6,7 @@
   &emsp;&emsp;batch_step_execution：对应于step的execution；<br />
   &emsp;&emsp;batch_step_execution_context：对应于step的executionContext<br />
 
-# 一：jobInstance表示例图
+# 1：jobInstance表示例图
   &emsp;&emsp;假定有个job。jobName:"testJob"，执行时传入日期参数2023-04-03，执行状态失败,那对应的数据表数据如下：
 <html>
 <body>
@@ -86,7 +86,7 @@ JOB_EXEC_ID | JOB_INST_ID | START_TIME | END_TIME | STATUS
 </html>
 &emsp;&emsp;不同的jobInstance并不会串行执行，通常取决于调度程序自身，比如上述testjob在2023-04-04两个jobInstance不一定是串行启动，除非任务有锁表操作或者其他锁。但是如果同一个jobInstance在执行中，则不能同时运行。
 
-# 二：step表示例图
+# 2：step表示例图
 &emsp;&emsp;假定还是上面那个testJob，包含一个step testStep；
 <html>
 <body>
